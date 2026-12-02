@@ -13,17 +13,12 @@ class Day02(private val instructions: String) {
         calculateDistance(instructions.rewrite())
 
 
-    private fun calculateDistance(instructions: String): Long {
-        var lastInstruction = 'r'
-        var distance = 0L
-        for (instruction in instructions) {
+    private fun calculateDistance(instructions: String) =
+        instructions.fold(0L to 'r') { (distance, lastInstruction), instruction ->
             val start = waypoints.indexOf(lastInstruction)
             val end = waypoints.indexOf(instruction)
-            distance += (end - start) + if (start >= end) waypoints.length.toLong() else 0L
-            lastInstruction = instruction
-        }
-        return distance
-    }
+            (distance + (end - start) + if (start >= end) waypoints.length.toLong() else 0L) to instruction
+        }.first
 
     private fun String.rewrite(): String {
         val groups = this.groupingBy { it }.eachCount()
