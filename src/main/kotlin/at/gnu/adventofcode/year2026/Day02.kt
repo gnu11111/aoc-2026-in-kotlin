@@ -6,10 +6,10 @@ class Day02(private val instructions: String) {
 
     private val waypoints = "roygbv"
 
-    fun part1(): Long =
+    fun part1() =
         calculateDistance(instructions)
 
-    fun part2(): Long =
+    fun part2() =
         calculateDistance(instructions.rewrite())
 
 
