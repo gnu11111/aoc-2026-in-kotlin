@@ -7,24 +7,25 @@ class Day02(private val instructions: String) {
     private val waypoints = "roygbv".repeat(2)
 
     fun part1() =
-        calculateDistance(instructions)
+        instructions.calculateDistance()
 
     fun part2() =
-        calculateDistance(instructions.rewrite())
+        instructions.rewrite().calculateDistance()
 
 
-    private fun calculateDistance(instructions: String) =
-        instructions.fold(0L to 'r') { (distance, lastInstruction), instruction ->
-            val start = waypoints.indexOf(lastInstruction)
-            val end = waypoints.indexOf(instruction, start + 1)
-            distance + (end - start) to instruction
+    private fun String.calculateDistance() =
+        fold(0L to 'r') { (distance, previousWaypoint), waypoint ->
+            val start = waypoints.indexOf(previousWaypoint)
+            val end = waypoints.indexOf(waypoint, start + 1)
+            distance + (end - start) to waypoint
         }.first
 
-    private fun String.rewrite(): String {
-        val groups = this.groupingBy { it }.eachCount()
-        return "r".repeat(groups['r'] ?: 0) + "v".repeat(groups['v'] ?: 0) + "b".repeat(groups['b'] ?: 0) +
-                "g".repeat(groups['g'] ?: 0) + "y".repeat(groups['y'] ?: 0) + "o".repeat(groups['o'] ?: 0)
-    }
+    private fun String.rewrite() =
+        groupingBy { it }.eachCount().let { occurrences ->
+            waypoints.reversed().substring(5..10).fold("") { acc, waypoint ->
+                acc + waypoint.toString().repeat(occurrences[waypoint] ?: 0)
+            }
+        }
 
 
     companion object {
