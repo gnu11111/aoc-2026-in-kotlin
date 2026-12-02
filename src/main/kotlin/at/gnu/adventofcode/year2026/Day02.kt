@@ -4,7 +4,7 @@ import kotlin.time.measureTimedValue
 
 class Day02(private val instructions: String) {
 
-    private val waypoints = "roygbv"
+    private val waypoints = "roygbv".repeat(2)
 
     fun part1() =
         calculateDistance(instructions)
@@ -16,8 +16,8 @@ class Day02(private val instructions: String) {
     private fun calculateDistance(instructions: String) =
         instructions.fold(0L to 'r') { (distance, lastInstruction), instruction ->
             val start = waypoints.indexOf(lastInstruction)
-            val end = waypoints.indexOf(instruction)
-            (distance + (end - start) + if (start >= end) waypoints.length.toLong() else 0L) to instruction
+            val end = waypoints.indexOf(instruction, start + 1)
+            distance + (end - start) to instruction
         }.first
 
     private fun String.rewrite(): String {
