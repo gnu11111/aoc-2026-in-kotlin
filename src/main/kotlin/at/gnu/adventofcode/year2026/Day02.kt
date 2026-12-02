@@ -6,11 +6,9 @@ class Day02(private val instructions: String) {
 
     private val waypoints = "roygbv".repeat(2)
 
-    fun part1() =
-        instructions.calculateDistance()
+    fun part1() = instructions.calculateDistance()
 
-    fun part2() =
-        instructions.rewrite().calculateDistance()
+    fun part2() = instructions.rewrite().calculateDistance()
 
 
     private fun String.calculateDistance() =
@@ -26,16 +24,11 @@ class Day02(private val instructions: String) {
                 acc + waypoint.toString().repeat(occurrences[waypoint] ?: 0)
             }
         }
-
-
-    companion object {
-        const val RESOURCE = "/adventofcode/year2026/Day02.txt"
-    }
 }
 
 
 fun main() {
-    val day02 = Day02(Day02::class.java.getResource(Day02.RESOURCE)!!.readText().trim())
+    val day02 = Day02(Day02::class.java.getResource("/adventofcode/year2026/Day02.txt")!!.readText().trim())
     measureTimedValue { day02.part1() }.let { (result, time) -> println("Day02::part1 -> $result [$time]") }
     measureTimedValue { day02.part2() }.let { (result, time) -> println("Day02::part2 -> $result [$time]") }
 }
