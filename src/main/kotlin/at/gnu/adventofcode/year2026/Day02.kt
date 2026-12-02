@@ -8,7 +8,7 @@ class Day02(private val instructions: String) {
 
     fun part1() = instructions.calculateDistance()
 
-    fun part2() = instructions.rewrite().calculateDistance()
+    fun part2() = instructions.rearrange().calculateDistance()
 
 
     private fun String.calculateDistance() =
@@ -18,7 +18,7 @@ class Day02(private val instructions: String) {
             distance + (end - start) to waypoint
         }.first
 
-    private fun String.rewrite() =
+    private fun String.rearrange() =
         groupingBy { it }.eachCount().let { occurrences ->
             waypoints.reversed().substring(5..10).fold("") { acc, waypoint ->
                 acc + waypoint.toString().repeat(occurrences[waypoint] ?: 0)
