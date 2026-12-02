@@ -2,15 +2,13 @@ package at.gnu.adventofcode.year2026
 
 import kotlin.time.measureTimedValue
 
-class Day01(private val ids: List<Int>) {
+class Day01(ids: List<Int>) {
 
-    fun part1() =
-        ids.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
-            .take(3).fold(1L) { acc, entry -> acc * entry.key }
+    private val ids = ids.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
 
-    fun part2() =
-        ids.groupingBy { it }.eachCount().entries.sortedBy { it.value }
-            .take(3).fold(1L) { acc, entry -> acc * entry.key }
+    fun part1() = ids.take(3).fold(1L) { acc, entry -> acc * entry.key }
+
+    fun part2() = ids.takeLast(3).fold(1L) { acc, entry -> acc * entry.key }
 }
 
 fun main() {

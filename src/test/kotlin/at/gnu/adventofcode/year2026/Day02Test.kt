@@ -19,7 +19,7 @@ class Day02Test {
     fun testMySolution() {
         for ((function, instructions) in test.keys) {
             val (result, time) = measureTimedValue { function(Day02(instructions)) }
-            println("Day02::${function.name}: instructions '$instructions'  -> $result [$time]")
+            println("Day02::${function.name}: instructions '$instructions' -> $result [$time]")
             assertEquals(test[function to instructions], result)
         }
     }
