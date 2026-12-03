@@ -31,7 +31,7 @@ class Day03Test {
     fun testMySolution() {
         for ((function, map) in test.keys) {
             val (result, time) = measureTimedValue { function(Day03(map)) }
-            println("Day03::${function.name}: ${map.size} lines -> $result [$time]")
+            println("Day03::${function.name}: ${map.size}x${map.first().length} map -> $result [$time]")
             assertEquals(test[function to map], result)
         }
     }
