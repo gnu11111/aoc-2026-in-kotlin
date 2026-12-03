@@ -39,7 +39,7 @@ class Day03(private val map: List<String>) {
     }
 
     private fun tree(x: Int, y: Int): Boolean =
-        map.getOrNull(y)?.getOrNull(x)?.toString()?.equals("#") ?: false
+        map.getOrNull(y)?.getOrNull(x) == '#'
 }
 
 fun main() {
