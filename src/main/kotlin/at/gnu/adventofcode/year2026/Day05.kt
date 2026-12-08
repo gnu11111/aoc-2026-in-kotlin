@@ -1,7 +1,6 @@
 package at.gnu.adventofcode.year2026
 
 import com.github.michaelbull.itertools.permutationsWithReplacement
-import java.math.BigInteger
 import kotlin.time.measureTimedValue
 
 class Day05(buttons: List<String>) {
@@ -29,7 +28,7 @@ class Day05(buttons: List<String>) {
 
     fun part1(): Int =
         buttons.permutationsWithReplacement(k = 3).fold(setOf<Int>()) { acc, buttons ->
-            acc + buttons.calculate()
+            acc + displayAfterPressing(buttons)
         }.sum()
 
     fun part2(): Int {
@@ -39,7 +38,7 @@ class Day05(buttons: List<String>) {
         while (queue.isNotEmpty()) {
             val display = queue.removeFirst()
             for (button in buttons) {
-                val newDisplay = display.newValueAfter(button)
+                val newDisplay = display.newValueAfterPressing(button)
                 if ((newDisplay in 0..9999) && visited.add(newDisplay))
                     queue.add(newDisplay)
             }
@@ -48,17 +47,17 @@ class Day05(buttons: List<String>) {
     }
 
 
-    private fun List<Button>.calculate() =
-        fold(0) { display, button -> display.newValueAfter(button) }
+    private fun displayAfterPressing(buttons: List<Button>) =
+        buttons.fold(0) { display, button -> display.newValueAfterPressing(button) }
 
-    private fun Int.newValueAfter(button: Button): Int =
+    private fun Int.newValueAfterPressing(button: Button) =
         when (button) {
             is Value -> (10 * this) + button.a
             is Multiply -> this * button.a
             is Divide -> this / button.a
             is Replace -> this.toString().replace(button.a.toString(), button.b.toString()).toInt()
             is Backspace -> this / 10
-            is Octal -> BigInteger(this.toString()).toString(8).toInt()
+            is Octal -> this.toString(8).toInt()
         }
 }
 
